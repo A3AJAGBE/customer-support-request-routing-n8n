@@ -71,7 +71,7 @@
             {
               "id": "0ea5c5be-5e5d-4d4e-a7cb-4f021dd0de1f",
               "name": "Customer Message",
-              "value": "={{ [String($json['Customer Message'] ?? '').trim()].map(m => (m === m.toUpperCase() || (m.split(/\\s+/).length > 3 && m.split(/\\s+/).filter(w => /^[A-Z]/.test(w)).length > m.split(/\\s+/).length / 2)) ? m.split(/(\\s+)/).map(w => /\\d/.test(w) ? w : w.toLowerCase()).join('') : m).map(m => m.replace(/(^|[.!?]\\s+)(\\S)/g, (x, a, b) => a + b.toUpperCase()).replace(/\\bi\\b/g, 'I'))[0] }}",
+              "value": "={{ [String($json['Customer Message'] ?? '').trim()].map(m => (m === m.toUpperCase() || /([A-Z]{2,}\\s+){2,}[A-Z]{2,}/.test(m) || (m.split(/\\s+/).length > 3 && m.split(/\\s+/).filter(w => /^[A-Z]/.test(w)).length > m.split(/\\s+/).length / 2)) ? m.split(/(\\s+)/).map(w => /\\d/.test(w) ? w : w.toLowerCase()).join('') : m).map(m => m.replace(/(^|[.!?]\\s+)(\\S)/g, (x, a, b) => a + b.toUpperCase()).replace(/\\bi\\b/g, 'I'))[0] }}",
               "type": "string"
             }
           ]
