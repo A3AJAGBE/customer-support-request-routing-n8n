@@ -4,7 +4,7 @@ An n8n workflow that takes a customer support form submission, logs it as a tick
 
 **Stack:** n8n · Jotform · Google Sheets · Slack · Gmail · Google Gemini · ngrok
 
-![n8n workflow](docs/workflow.png)
+![n8n workflow](images/workflow.png)
 
 ## The problem
 
