@@ -106,14 +106,14 @@
           "value": {
             "Order Number": "={{ $json['Order Number'] }}",
             "Priority": "={{ $json.Priority }}",
-            " Status": "New",
             "Ticket ID": "={{ $json['Ticket ID'] }}",
             "Submitted At": "={{ $json['Submitted At'] }}",
             "Customer Name": "={{ $json['Customer Name'] }}",
-            " Customer Email": "={{ $json['Customer Email'] }}",
-            " Issue Type": "={{ $json['Issue Type'] }}",
-            " Order Status": "={{ $json['Order Status'] }}",
-            "Customer Message": "={{ $json['Customer Message'] }}"
+            "Customer Message": "={{ $json['Customer Message'] }}",
+            "Customer Email": "={{ $json['Customer Email'] }}",
+            "Issue Type": "={{ $json['Issue Type'] }}",
+            "Order Status": "={{ $json['Order Status'] }}",
+            "Status": "New"
           },
           "matchingColumns": [],
           "schema": [
@@ -148,8 +148,8 @@
               "removed": false
             },
             {
-              "id": " Customer Email",
-              "displayName": " Customer Email",
+              "id": "Customer Email",
+              "displayName": "Customer Email",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -168,8 +168,8 @@
               "removed": false
             },
             {
-              "id": " Issue Type",
-              "displayName": " Issue Type",
+              "id": "Issue Type",
+              "displayName": "Issue Type",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -178,8 +178,8 @@
               "removed": false
             },
             {
-              "id": " Order Status",
-              "displayName": " Order Status",
+              "id": "Order Status",
+              "displayName": "Order Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -218,8 +218,8 @@
               "removed": false
             },
             {
-              "id": " Status",
-              "displayName": " Status",
+              "id": "Status",
+              "displayName": "Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -371,7 +371,7 @@
           "value": "returns-refunds-team",
           "mode": "name"
         },
-        "text": "=🔄 *New request for the Returns & Refunds Team*\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'] }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }} ({{ $('Edit Fields').item.json['Customer Email'] }})\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Order status:* {{ $('Edit Fields').item.json['Order Status'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n*Priority:* {{ $('Edit Fields').item.json.Priority }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\nPlease review the order, confirm eligibility, and update the customer on the refund, exchange, or replacement.\n\n",
+        "text": "=🔄 *New request for the Returns & Refunds Team*\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'] }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }} ({{ $('Edit Fields').item.json['Customer Email'] }})\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Order status:* {{ $('Edit Fields').item.json['Order Status'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n*Priority:* {{ $('Edit Fields').item.json.Priority }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\n*Action Required:*\nPlease review the order, confirm eligibility, and update the customer on the refund, exchange, or replacement.\n\n",
         "otherOptions": {}
       },
       "type": "n8n-nodes-base.slack",
@@ -391,7 +391,7 @@
           "value": "product-support-team",
           "mode": "name"
         },
-        "text": "=🛠️ *New request for the Product Support Team*\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'] }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }} ({{ $('Edit Fields').item.json['Customer Email'] }})\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Order status:* {{ $('Edit Fields').item.json['Order Status'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n*Priority:* {{ $('Edit Fields').item.json.Priority }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\nPlease assess the product issue and ask the customer for photos or further details if needed.\n\n",
+        "text": "=🛠️ *New request for the Product Support Team*\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'] }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }} ({{ $('Edit Fields').item.json['Customer Email'] }})\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Order status:* {{ $('Edit Fields').item.json['Order Status'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n*Priority:* {{ $('Edit Fields').item.json.Priority }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\n*Action Required:*\nPlease assess the product issue and ask the customer for photos or further details if needed.\n\n",
         "otherOptions": {}
       },
       "type": "n8n-nodes-base.slack",
@@ -411,7 +411,7 @@
           "value": "billing-team",
           "mode": "name"
         },
-        "text": "=💳 *New request for the Billing Team*\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'] }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }} ({{ $('Edit Fields').item.json['Customer Email'] }})\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Order status:* {{ $('Edit Fields').item.json['Order Status'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n*Priority:* {{ $('Edit Fields').item.json.Priority }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\nPlease check the payment record for this order and resolve the charge or billing query.\n\n",
+        "text": "=💳 *New request for the Billing Team*\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'] }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }} ({{ $('Edit Fields').item.json['Customer Email'] }})\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Order status:* {{ $('Edit Fields').item.json['Order Status'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n*Priority:* {{ $('Edit Fields').item.json.Priority }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\n*Action Required:*\nPlease check the payment record for this order and resolve the charge or billing query.\n\n",
         "otherOptions": {}
       },
       "type": "n8n-nodes-base.slack",
@@ -451,7 +451,7 @@
           "value": "customer-care-team",
           "mode": "name"
         },
-        "text": "=💬 *New request for the Customer Care Team*\n\nThis request did not match a specialist team, so it has been sent to you for review.\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'] }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }} ({{ $('Edit Fields').item.json['Customer Email'] }})\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Order status:* {{ $('Edit Fields').item.json['Order Status'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n*Priority:* {{ $('Edit Fields').item.json.Priority }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\nPlease review the request and either respond directly or forward it to the right team.\n\n",
+        "text": "=💬 *New request for the Customer Care Team*\n\nThis request did not match a specialist team, so it has been sent to you for review.\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'] }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }} ({{ $('Edit Fields').item.json['Customer Email'] }})\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Order status:* {{ $('Edit Fields').item.json['Order Status'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n*Priority:* {{ $('Edit Fields').item.json.Priority }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\n*Action Required:*\nPlease review the request and either respond directly or forward it to the right team.\n\n",
         "otherOptions": {}
       },
       "type": "n8n-nodes-base.slack",
@@ -481,7 +481,7 @@
           "value": {
             "Ticket ID": "={{ $('Edit Fields').item.json['Ticket ID'] }}",
             "Department": "Delivery Team",
-            " Status": "Notified"
+            "Status": "Notified"
           },
           "matchingColumns": [
             "Ticket ID"
@@ -504,7 +504,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Name",
@@ -513,16 +514,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Customer Email",
-              "displayName": " Customer Email",
+              "id": "Customer Email",
+              "displayName": "Customer Email",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Order Number",
@@ -531,25 +534,28 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Issue Type",
-              "displayName": " Issue Type",
+              "id": "Issue Type",
+              "displayName": "Issue Type",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Order Status",
-              "displayName": " Order Status",
+              "id": "Order Status",
+              "displayName": "Order Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Priority",
@@ -558,7 +564,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Message",
@@ -567,7 +574,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Department",
@@ -576,16 +584,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Status",
-              "displayName": " Status",
+              "id": "Status",
+              "displayName": "Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "row_number",
@@ -630,8 +640,8 @@
           "mappingMode": "defineBelow",
           "value": {
             "Ticket ID": "={{ $('Edit Fields').item.json['Ticket ID'] }}",
-            " Status": "Notified",
-            "Department": "Returns & Refunds Team"
+            "Department": "Returns & Refunds Team",
+            "Status": "Notified"
           },
           "matchingColumns": [
             "Ticket ID"
@@ -654,7 +664,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Name",
@@ -663,16 +674,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Customer Email",
-              "displayName": " Customer Email",
+              "id": "Customer Email",
+              "displayName": "Customer Email",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Order Number",
@@ -681,25 +694,28 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Issue Type",
-              "displayName": " Issue Type",
+              "id": "Issue Type",
+              "displayName": "Issue Type",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Order Status",
-              "displayName": " Order Status",
+              "id": "Order Status",
+              "displayName": "Order Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Priority",
@@ -708,7 +724,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Message",
@@ -717,7 +734,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Department",
@@ -726,16 +744,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Status",
-              "displayName": " Status",
+              "id": "Status",
+              "displayName": "Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "row_number",
@@ -780,8 +800,8 @@
           "mappingMode": "defineBelow",
           "value": {
             "Department": "Product Support Team",
-            " Status": "Notified",
-            "Ticket ID": "={{ $('Edit Fields').item.json['Ticket ID'] }}"
+            "Ticket ID": "={{ $('Edit Fields').item.json['Ticket ID'] }}",
+            "Status": "Notified"
           },
           "matchingColumns": [
             "Ticket ID"
@@ -804,7 +824,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Name",
@@ -813,16 +834,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Customer Email",
-              "displayName": " Customer Email",
+              "id": "Customer Email",
+              "displayName": "Customer Email",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Order Number",
@@ -831,25 +854,28 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Issue Type",
-              "displayName": " Issue Type",
+              "id": "Issue Type",
+              "displayName": "Issue Type",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Order Status",
-              "displayName": " Order Status",
+              "id": "Order Status",
+              "displayName": "Order Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Priority",
@@ -858,7 +884,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Message",
@@ -867,7 +894,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Department",
@@ -876,16 +904,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Status",
-              "displayName": " Status",
+              "id": "Status",
+              "displayName": "Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "row_number",
@@ -930,8 +960,8 @@
           "mappingMode": "defineBelow",
           "value": {
             "Ticket ID": "={{ $('Edit Fields').item.json['Ticket ID'] }}",
-            " Status": "Notified",
-            "Department": "Billing Team"
+            "Department": "Billing Team",
+            "Status": "Notified"
           },
           "matchingColumns": [
             "Ticket ID"
@@ -954,7 +984,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Name",
@@ -963,16 +994,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Customer Email",
-              "displayName": " Customer Email",
+              "id": "Customer Email",
+              "displayName": "Customer Email",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Order Number",
@@ -981,25 +1014,28 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Issue Type",
-              "displayName": " Issue Type",
+              "id": "Issue Type",
+              "displayName": "Issue Type",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Order Status",
-              "displayName": " Order Status",
+              "id": "Order Status",
+              "displayName": "Order Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Priority",
@@ -1008,7 +1044,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Message",
@@ -1017,7 +1054,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Department",
@@ -1026,16 +1064,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Status",
-              "displayName": " Status",
+              "id": "Status",
+              "displayName": "Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "row_number",
@@ -1080,8 +1120,8 @@
           "mappingMode": "defineBelow",
           "value": {
             "Ticket ID": "={{ $('Edit Fields').item.json['Ticket ID'] }}",
-            " Status": "Notified",
-            "Department": "Customer Care Team"
+            "Department": "Customer Care Team",
+            "Status": "Notified"
           },
           "matchingColumns": [
             "Ticket ID"
@@ -1104,7 +1144,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Name",
@@ -1113,16 +1154,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Customer Email",
-              "displayName": " Customer Email",
+              "id": "Customer Email",
+              "displayName": "Customer Email",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Order Number",
@@ -1131,25 +1174,28 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Issue Type",
-              "displayName": " Issue Type",
+              "id": "Issue Type",
+              "displayName": "Issue Type",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Order Status",
-              "displayName": " Order Status",
+              "id": "Order Status",
+              "displayName": "Order Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Priority",
@@ -1158,7 +1204,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Customer Message",
@@ -1167,7 +1214,8 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "Department",
@@ -1176,16 +1224,18 @@
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
-              "id": " Status",
-              "displayName": " Status",
+              "id": "Status",
+              "displayName": "Status",
               "required": false,
               "defaultMatch": false,
               "display": true,
               "type": "string",
-              "canBeUsedToMatch": true
+              "canBeUsedToMatch": true,
+              "removed": false
             },
             {
               "id": "row_number",
@@ -1212,6 +1262,81 @@
       ],
       "id": "51eb2d47-3c51-48df-bd8a-774ac9e3e305",
       "name": "Update Sheet: Customer Care"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "urgent-check",
+              "leftValue": "={{ String($('Edit Fields').item.json.Priority ?? '').trim().toLowerCase() }}",
+              "rightValue": "urgent",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        736
+      ],
+      "id": "dd48d01e-bf89-47d2-9e43-93306ed86897",
+      "name": "Is it urgent?"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "urgent-escalations",
+          "mode": "name"
+        },
+        "text": "=🚨 *Urgent ticket: first response due by {{ $now.plus({ hours: 1 }).format('HH:mm') }}*\n\n*Ticket ID:* {{ $('Edit Fields').item.json['Ticket ID'].trim() }}\n*Customer:* {{ $('Edit Fields').item.json['Customer Name'] }}\n*Order number:* {{ $('Edit Fields').item.json['Order Number'] }}\n*Issue type:* {{ $('Edit Fields').item.json['Issue Type'] }}\n\n*Customer message:*\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\n*Action Required:*\nPlease confirm that someone owns this ticket within the next 30 minutes.\n\n",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        224,
+        736
+      ],
+      "id": "b19fc330-f286-4d7e-ad9a-092bfdd0f5e9",
+      "name": "Slack: Urgent Escalation",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields').item.json['Customer Email'] }}",
+        "subject": "=We've received your request: {{ $('Edit Fields').item.json['Ticket ID'].trim() }}",
+        "emailType": "text",
+        "message": "=Hi {{ $('Edit Fields').item.json['Customer Name'].trim().split(' ')[0] }},\n\nThank you for getting in touch. We've received your request and passed it to our support team.\n\nTicket ID: {{ $('Edit Fields').item.json['Ticket ID'].trim() }}\nOrder number: {{ $('Edit Fields').item.json['Order Number'] }}\nIssue: {{ $('Edit Fields').item.json['Issue Type'] }}\n\nYour message:\n{{ $('Edit Fields').item.json['Customer Message'] }}\n\nYou don't need to send the form again. If you have anything to add, reply to this email and keep the ticket ID in the subject line.\n\nKind regards,\nCustomer Support",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Customer Support"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        512,
+        480
+      ],
+      "id": "a45243a4-9943-4937-a9c2-60835640664f",
+      "name": "Email: Customer Confirmation",
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -1242,6 +1367,16 @@
         [
           {
             "node": "Switch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Is it urgent?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email: Customer Confirmation",
             "type": "main",
             "index": 0
           }
@@ -1336,6 +1471,17 @@
         [
           {
             "node": "Update Sheet: Returns & Refunds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it urgent?": {
+      "main": [
+        [
+          {
+            "node": "Slack: Urgent Escalation",
             "type": "main",
             "index": 0
           }
