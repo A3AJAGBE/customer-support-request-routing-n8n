@@ -103,7 +103,7 @@ Examples from live tests (the first two used an earlier Gemini model):
 
 All five routes were tested with live form submissions. Each one produced the correct Slack message, the right department in the sheet, and the status `Notified`. The escalation was tested with urgent and non-urgent tickets, and the confirmation email was received in a real inbox.
 
-AI triage was tested with live submissions that reached all five teams. Text clean-up was tested with a form that mixed capitals and lower case. The failure alert has been tested with n8n's example error, and not yet with a real failed run. During testing the first Gemini model was unavailable several times, and every affected ticket still reached Customer Care.
+AI triage was tested with live submissions that reached all five teams. Text clean-up was tested with a form that mixed capitals and lower case. The failure alert was tested by renaming a sheet column so that a live run failed: the alert reached Slack within seconds, and tickets flowed normally once the column name was restored. During testing the first Gemini model was unavailable several times, and every affected ticket still reached Customer Care.
 
 ## Problems solved during the build
 
