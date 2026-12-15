@@ -35,19 +35,19 @@
             {
               "id": "364f4a0d-fdc3-479d-be44-1ddd5d6bf342",
               "name": "Customer Name",
-              "value": "={{ $json['Customer Name'].first }} {{ $json['Customer Name'].last }}",
+              "value": "={{ [$json['Customer Name'].first, $json['Customer Name'].last].join(' ').trim().split(/\\s+/).map(w => (w === w.toUpperCase() || w === w.toLowerCase() || w[0] !== w[0].toUpperCase()) ? w.toLowerCase().split(/(['’-])/).map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('') : w).join(' ') }}",
               "type": "string"
             },
             {
               "id": "1116250a-db74-4b2a-993e-5836dbc0c7f1",
               "name": "Customer Email",
-              "value": "={{ $json['Customer Email'] }}",
+              "value": "={{ String($json['Customer Email'] ?? '').trim().toLowerCase() }}",
               "type": "string"
             },
             {
               "id": "54885d35-d8ab-4a18-abc3-f51e57ea6e6f",
               "name": "Order Number",
-              "value": "={{ $json['Order Number'] }}",
+              "value": "={{ String($json['Order Number'] ?? '').trim().toUpperCase() }}",
               "type": "string"
             },
             {
@@ -71,7 +71,7 @@
             {
               "id": "0ea5c5be-5e5d-4d4e-a7cb-4f021dd0de1f",
               "name": "Customer Message",
-              "value": "={{ $json['Customer Message'] }}",
+              "value": "={{ [String($json['Customer Message'] ?? '').trim()].map(m => (m === m.toUpperCase() || (m.split(/\\s+/).length > 3 && m.split(/\\s+/).filter(w => /^[A-Z]/.test(w)).length > m.split(/\\s+/).length / 2)) ? m.split(/(\\s+)/).map(w => /\\d/.test(w) ? w : w.toLowerCase()).join('') : m).map(m => m.replace(/(^|[.!?]\\s+)(\\S)/g, (x, a, b) => a + b.toUpperCase()).replace(/\\bi\\b/g, 'I'))[0] }}",
               "type": "string"
             }
           ]
@@ -1504,6 +1504,68 @@
       ],
       "id": "b7f0c1de-1111-4a51-9c01-000000000012",
       "name": "AI Switch"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "was-escalated",
+              "leftValue": "={{ $('Slack: Urgent Escalation').isExecuted ? Boolean($('Slack: Urgent Escalation').first().json.message?.ts) : false }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        304,
+        1376
+      ],
+      "id": "b7f0c1de-1111-4a51-9c01-000000000020",
+      "name": "Was it escalated?"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "update",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Slack: Urgent Escalation').first().json.channel }}"
+        },
+        "ts": "={{ $('Slack: Urgent Escalation').first().json.message.ts }}",
+        "messageType": "text",
+        "text": "={{ $('Slack: Urgent Escalation').first().json.message.text.replace('*Customer message:*', () => '*AI triage:* ' + $('Check AI Answer').first().json.note + '\\n\\n*Customer message:*') }}",
+        "updateFields": {},
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        528,
+        1376
+      ],
+      "id": "b7f0c1de-1111-4a51-9c01-000000000021",
+      "name": "Slack: Add AI Triage to Alert",
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -1673,6 +1735,11 @@
             "node": "AI Switch",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Was it escalated?",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -1710,6 +1777,17 @@
         [
           {
             "node": "Slack: Customer Care Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Was it escalated?": {
+      "main": [
+        [
+          {
+            "node": "Slack: Add AI Triage to Alert",
             "type": "main",
             "index": 0
           }

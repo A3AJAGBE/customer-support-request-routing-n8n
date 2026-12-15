@@ -1,0 +1,56 @@
+{
+  "name": "Workflow Failure Alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b7f0c1de-1111-4a51-9c01-000000000030",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "workflow-alerts",
+          "mode": "name"
+        },
+        "text": "=⚠️ *Workflow failed: {{ $json.workflow.name }}*\n\n*Failed at:* {{ $json.execution?.lastNodeExecuted ?? 'Trigger' }}\n*Error:* {{ String($json.execution?.error?.message ?? $json.trigger?.error?.message ?? 'No error message given').slice(0, 300) }}\n*Time:* {{ $now.format('yyyy-MM-dd HH:mm') }}\n*Open the run:* {{ $json.execution?.url ?? 'Not available' }}\n\n*Action Required:*\nFix the cause, then retry the failed run from the Executions tab. Until then, this ticket may not have reached a team.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b7f0c1de-1111-4a51-9c01-000000000031",
+      "name": "Slack: Workflow Alert"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Slack: Workflow Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}
